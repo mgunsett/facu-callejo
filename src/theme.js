@@ -1,33 +1,34 @@
 import { extendTheme } from '@chakra-ui/react'
 
 // Paleta de marca — fuente única de verdad para los colores del proyecto
-// Basada en la identidad de Cusco FC: oro viejo + negro cálido + champagne
+// Basada en la identidad de Cusco FC: amarillo claro de la camiseta + negro + beige
 const brand = {
-  brown:      '#1A160E', // panel oscuro cálido (cajas, footer, tarjetas)
-  brownDark:  '#110E09', // panel más profundo (fondos de secciones internas)
-  brownLight: '#D9C88E', // champagne claro (acentos suaves, admin)
-  amber:      '#B7995A', // oro del escudo — acento principal
-  amber2:     '#b7995a8e', // oro con transparencia media (overlays)
-  amberDark:  '#8C713B', // oro profundo/bronce (bordes, sombras de acento)
-  amberLight: '#b7995a4f', // oro con transparencia suave (glows, bordes)
-  dorado:     '#D9C88E', // oro champagne de la camiseta (highlights)
-  orange:     '#C9AD62', // oro claro (hover de botones)
-  orangeDark: '#8C713B', // bronce oscuro (hover de botones, active)
-  orangeLight:'#D9C88E', // champagne (hover de botones, texto destacado)
-  dark:       '#100e0b9f', // negro cálido (fondo principal)
-  dark3:      '#100e0ba1', // negro cálido (navbar con blur)
-  dark2:      '#B3AA95', // gris cálido claro (texto terciario)
-  gray:       '#9C917A', // gris dorado (texto secundario)
-  gray2:      '#5C4F33', // bronce apagado (bordes, divisores)
-  bone:       '#F5F1E6', // marfil (texto principal)
-  boneWarm:   '#E8DCB4', // champagne pálido (detalles, subtítulos)
+  brown:      '#161616', // panel oscuro (cajas, footer, tarjetas)
+  brownDark:  '#0F0F0F', // panel más profundo (fondos de secciones internas)
+  brownLight: '#EFE3C2', // beige claro (acentos suaves, admin)
+  amber:      '#E0CB86', // amarillo claro de la camiseta — acento principal
+  amber2:     '#e0cb868e', // amarillo con transparencia media (overlays)
+  amberDark:  '#A8913F', // amarillo profundo (bordes, sombras de acento)
+  amberLight: '#e0cb862e', // amarillo con transparencia suave (glows, bordes)
+  dorado:     '#EFE3C2', // beige de la camiseta (highlights)
+  orange:     '#EBDCA8', // amarillo más claro (hover de botones)
+  orangeDark: '#A8913F', // amarillo profundo (hover de botones, active)
+  orangeLight:'#EFE3C2', // beige (hover de botones, texto destacado)
+  dark:       '#0A0A0A', // negro (fondo principal)
+  dark3:      '#0a0a0ab3', // negro (navbar con blur)
+  dark2:      '#B5B5B5', // gris claro (texto terciario)
+  gray:       '#9A9A9A', // gris neutro (texto secundario)
+  gray2:      '#3A3A3A', // gris oscuro (bordes, divisores)
+  bone:       '#F6F3EC', // blanco hueso (texto principal)
+  boneWarm:   '#EFE3C2', // beige (detalles, subtítulos)
   rec:        '#E5484D', // rojo del indicador REC
-  bgRef:      '#b7995a1a', // bg de hover en cajas (oro muy tenue)
-  accent:     '#B7995A', // alias del oro principal (scrollbar, detalles)
-  accentMid:  '#C9AD62', // oro medio (gradientes de stats)
-  accentDeep: '#8C713B', // bronce profundo (gradientes de stats)
-  panel:      '#1A160E', // alias de panel oscuro (PressSection)
-  rose:       '#D9C88E', // acento suave de galería (mapeado a champagne)
+  bgRef:      '#e0cb861a', // bg de hover en cajas (amarillo muy tenue)
+  accent:     '#E0CB86', // alias del acento (scrollbar, detalles)
+  accentMid:  '#D4BD72', // amarillo medio (gradientes de stats)
+  accentDeep: '#A8913F', // amarillo profundo (gradientes de stats)
+  panel:      '#161616', // alias de panel oscuro (PressSection)
+  rose:       '#EFE3C2', // acento suave de galería (beige)
+  ink:        '#0A0A0A', // texto sobre los bloques amarillos
 }
 
 // Colores de la firma del desarrollador (crédito en el footer)
@@ -46,12 +47,12 @@ const theme = extendTheme({
   styles: {
     global: {
       'html, body': {
-        bg: '#100E0B',
+        bg: '#0A0A0A',
         color: brand.bone,
         overflowX: 'hidden',
       },
       '::-webkit-scrollbar': { width: '4px' },
-      '::-webkit-scrollbar-track': { bg: '#100E0B' },
+      '::-webkit-scrollbar-track': { bg: '#0A0A0A' },
       '::-webkit-scrollbar-thumb': { bg: brand.accent, borderRadius: '2px' },
     },
   },

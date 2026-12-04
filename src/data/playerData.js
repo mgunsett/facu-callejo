@@ -66,6 +66,8 @@ export const playerData = {
   currentClub: 'Cusco FC',
   logoCurrentClub: cusco,
   image: polaco1,
+  heroCutout: polaco1,
+  heroCutoutAlt: 'Facundo Callejo festeja un gol con el dedo en alto y la camiseta de Cusco FC',
   
 
   stats: [
@@ -288,7 +290,7 @@ export const playerData = {
       image:       moon,
       handle:     '@moonsportsgroup_',
       url:        'https://www.instagram.com/moonsportsgroup_/',
-      hoverColor: 'rgba(139,69,19,0.18)',
+      hoverColor: 'rgba(224,203,134,0.18)',
     },
     {
       title:      'Contacto Marketing',
@@ -296,7 +298,7 @@ export const playerData = {
       image: ledsports,
       handle:     '@_ledsports',
       url:        'https://www.instagram.com/_ledsports/',
-      hoverColor: 'rgba(212,168,75,0.18)',
+      hoverColor: 'rgba(239,227,194,0.14)',
     },
   ],
 }
