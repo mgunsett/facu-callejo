@@ -4,6 +4,7 @@ import { IoMdStats } from 'react-icons/io'
 
 //Hero
 import polaco1 from '@assets/polaco1.webp'
+import polaco3 from '@assets/polaco3-stats.webp'
 
 import argentina from '@assets/argentina.webp'
 import cusco from '@assets/escudo_cusco.webp'
@@ -50,6 +51,7 @@ const fullName = 'CALLEJO'
 export const playerData = {
   name,
   fullName,
+  menuPortrait: image8,
   initials: `${name[0]}${fullName[0]}`, // iniciales para logos (PF)
   displayName: `${name} ${fullName}`,   // nombre completo para textos legales / alt
   number: 9,
@@ -67,6 +69,8 @@ export const playerData = {
   logoCurrentClub: cusco,
   image: polaco1,
   heroCutout: polaco1,
+  statsCutout: polaco3,
+  statsCutoutAlt: 'Facundo Callejo sonríe arrodillado con la camiseta de Cusco FC',
   heroCutoutAlt: 'Facundo Callejo festeja un gol con el dedo en alto y la camiseta de Cusco FC',
   
 
@@ -95,14 +99,18 @@ export const playerData = {
       country: 'Perú',
       years:   '2025 — Actualidad',
       logo:    cusco,
+      goals:   41,
+      topScorer: ['Goleador Liga 1 Perú 2025 · 25 goles'],
       titles:  [],
-      info:    'Goleador de la Liga 1 Perú 2025 con 25 goles',
+      info:    '',
     },
     {
       name:    'S.D Aucas',
       country: 'Ecuador',
       years:   '2024',
       logo:    escudoAucas,
+      goals:   3,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -111,6 +119,8 @@ export const playerData = {
       country: 'Bolivia',
       years:   '2024',
       logo:    escudoPotosi,
+      goals:   6,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -119,14 +129,18 @@ export const playerData = {
       country: 'Ecuador',
       years:   '2023',
       logo:    escudoMacara,
+      goals:   18,
+      topScorer: ['Goleador Serie B Ecuador 2023 · 18 goles'],
       titles:  ['Ascenso a Serie A Ecuador 2023'],
-      info:    'Goleador de la Serie B Ecuador 2023 con 18 goles',
+      info:    '',
     },
     {
       name:    'Temperley',
       country: 'Argentina',
       years:   '2021 — 2022',
       logo:    escudoTemperley,
+      goals:   6,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -135,6 +149,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2019 — 2020',
       logo:    escudoAllboys,
+      goals:   1,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -143,6 +159,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2014 / 2018 — 2019',
       logo:    escudoGimnasiaJujuy,
+      goals:   9,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -151,6 +169,8 @@ export const playerData = {
       country: 'Venezuela',
       years:   '2018',
       logo:    escudoCarabobo,
+      goals:   1,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -159,6 +179,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2016 — 2017',
       logo:    escudoSantamarina,
+      goals:   2,
+      topScorer: [],
       titles:  [],
       info:    'Préstamo',
     },
@@ -167,6 +189,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2016',
       logo:    escudoPatronato,
+      goals:   0,
+      topScorer: [],
       titles:  [],
       info:    'Préstamo',
     },
@@ -175,6 +199,8 @@ export const playerData = {
       country: 'Ecuador',
       years:   '2015',
       logo:    escudoLigaLoja,
+      goals:   5,
+      topScorer: [],
       titles:  [],
       info:    'Préstamo',
     },
@@ -183,6 +209,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2013 — 2017',
       logo:    escudoColon,
+      goals:   3,
+      topScorer: [],
       titles:  [],
       info:    'Debut profesional vs Arsenal de Sarandí 2013',
     },
