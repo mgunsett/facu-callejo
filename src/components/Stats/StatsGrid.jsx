@@ -7,13 +7,6 @@ import { playerData } from '../../data/playerData'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Estadísticas · Grilla (opción 8 del rediseño).
-// Arriba: la tarjeta grande con el recorte y los goles de la temporada, y el
-// resto de los números en tarjetas (la valoración en el amarillo del club).
-// Abajo: el perfil con el dorsal en contorno y los atributos en radar.
-// Los números llegan de API-Football (seasonTiles) o de playerData.seasonStats,
-// así que la grilla se acomoda a la cantidad que haya sin dejar huecos.
-
 const BORDER = 'rgba(246,243,236,0.12)'
 const CARD_BG = '#111111'
 const AMBER_RGB = '224,203,134'
@@ -317,7 +310,7 @@ export default function StatsGrid({ tiles }) {
           }}
         >
           <Box position="relative" zIndex={2}>
-            <Label color="brand.amber" fontSize={{ base: '11px', md: '12px' }}>Temporada</Label>
+          
             <BigNumber
               value={hero.value}
               mt={2}
@@ -331,12 +324,12 @@ export default function StatsGrid({ tiles }) {
             src={playerData.statsCutout || playerData.image}
             alt={playerData.statsCutoutAlt || `${playerData.displayName} con la camiseta de ${playerData.currentClub}`}
             position="absolute"
-            right={{ base: '-14%', lg: '-22%' }}
+            right={{ base: '-14%', lg: '-2%' }}
             bottom={0}
             h={{ base: '78%', lg: '74%' }}
             w="auto"
             maxW="none"
-            zIndex={1}
+            zIndex={999999}
             filter="drop-shadow(0 20px 40px rgba(0,0,0,0.8))"
             loading="lazy"
           />

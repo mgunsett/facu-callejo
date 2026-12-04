@@ -5,13 +5,6 @@ import { playerData } from '../../data/playerData'
 import useMatches from '../../hooks/useMatches'
 import useSeasonStats from '../../hooks/useSeasonStats'
 
-// ─── Hero "Split con ficha" · goles destacados (comparador: Hero 8) ────
-// Columna de texto a la izquierda: píldora con dorsal y posición, nombre,
-// club y selección, un bloque amarillo con los GOLES de la temporada en
-// grande (cuentan al entrar y los cruza un brillo) y partidos, asistencias
-// y valoración más chicos al costado. A la derecha, panel amarillo en
-// diagonal con el dorsal en contorno, el recorte festejando y la tarjeta
-// de partidos (panel /admin). Mobile: el recorte arriba y el texto debajo.
 
 const EASE = 'cubic-bezier(0.23,1,0.32,1)'
 const MATCH_H = '84px' // alto de la tarjeta de partidos en mobile
@@ -35,6 +28,39 @@ function heroStats(season) {
 
 const code = (name = '') => name.replace(/[^A-Za-zÀ-ÿ ]/g, '').trim().slice(0, 3).toUpperCase()
 
+// Escudo del equipo: el cargado desde el admin; si no hay, el de la trayectoria
+// (por nombre); y si tampoco, la abreviatura.
+const clean = (s = '') => norm(s).replace(/[^a-z0-9 ]/g, '').trim()
+const clubLogo = (name = '') => {
+  const n = clean(name)
+  if (!n) return null
+  const club = playerData.clubs.find((c) => {
+    const cn = clean(c.name)
+    return cn === n || cn.startsWith(n) || n.startsWith(cn)
+  })
+  return club?.logo || null
+}
+
+function TeamMark({ team }) {
+  const src = team?.shield || clubLogo(team?.name)
+  if (!src) return <Box as="span">{code(team?.name)}</Box>
+  return (
+    <Image src={src} alt={team.name} title={team.name} boxSize={{ base: '24px', lg: '30px' }} objectFit="contain" flex="none" />
+  )
+}
+
+function MatchTitle({ home, away, score }) {
+  return (
+    <Flex as="span" align="center" gap={{ base: '8px', lg: '10px' }}>
+      <TeamMark team={home} />
+      <Box as="span" color={score ? 'brand.bone' : 'brand.gray'} fontSize={score ? undefined : { base: '14px', lg: '16px' }}>
+        {score || 'vs'}
+      </Box>
+      <TeamMark team={away} />
+    </Flex>
+  )
+}
+
 function scrollTo(href) {
   const target = document.querySelector(href)
   if (!target) return
@@ -49,10 +75,10 @@ function MatchCell({ label, accent, title, meta }) {
         color={accent ? 'brand.amber' : 'brand.gray'} mb="4px">
         {label}
       </Text>
-      <Text fontFamily="heading" fontSize={{ base: '20px', lg: '24px' }} lineHeight={1} color="brand.bone"
-        letterSpacing="0.06em" sx={{ fontVariantNumeric: 'tabular-nums' }} noOfLines={1}>
+      <Box fontFamily="heading" fontSize={{ base: '20px', lg: '24px' }} lineHeight={1} color="brand.bone"
+        letterSpacing="0.06em" sx={{ fontVariantNumeric: 'tabular-nums' }} h={{ base: '24px', lg: '30px' }} display="flex" alignItems="center">
         {title}
-      </Text>
+      </Box>
       <Text mt="4px" fontFamily="mono" fontSize="11px" color="brand.gray" letterSpacing="0.1em" textTransform="uppercase" noOfLines={1}>
         {meta}
       </Text>
@@ -86,9 +112,7 @@ function MatchCard({ last, next }) {
       {last && (
         <MatchCell
           label="Último"
-          title={played
-            ? `${code(last.home.name)} ${last.homeScore}–${last.awayScore} ${code(last.away.name)}`
-            : `${code(last.home.name)} vs ${code(last.away.name)}`}
+          title={<MatchTitle home={last.home} away={last.away} score={played ? `${last.homeScore}–${last.awayScore}` : null} />}
           meta={last.date}
         />
       )}
@@ -97,7 +121,7 @@ function MatchCard({ last, next }) {
           <MatchCell
             label="Próximo"
             accent
-            title={`${code(next.home.name)} vs ${code(next.away.name)}`}
+            title={<MatchTitle home={next.home} away={next.away} />}
             meta={[next.date, next.stadium].filter(Boolean).join(' · ')}
           />
         </Box>
@@ -137,7 +161,7 @@ function GoalsBlock({ goals, year }) {
       borderRadius="8px"
       bg="brand.amber"
       color="brand.ink"
-      boxShadow="0 18px 40px rgba(224,203,134,0.14)"
+      
       sx={{
         '@media (prefers-reduced-motion: no-preference)': {
           '&::after': {
@@ -231,7 +255,7 @@ export default function Hero() {
         justify={{ base: 'flex-start', lg: 'center' }}
         pt={{ base: 2, lg: '96px' }}
         pb={{ base: `calc(${MATCH_H} + 28px)`, lg: '60px' }}
-        pl={{ base: 5, lg: '60px' }}
+        pl={{ base: 5, lg: '110px' }}
         pr={{ base: 5, lg: 0 }}
         sx={{
           isolation: 'isolate',
@@ -327,8 +351,8 @@ export default function Hero() {
           _after={{ content: '""', display: { base: 'none', lg: 'block' }, position: 'absolute', left: 0, right: 0, bottom: 0, h: '10px', bg: 'brand.dorado' }}
         >
           <Text aria-hidden="true" position="absolute" right={{ base: '-4%', lg: '-2%' }} top="-6%" fontFamily="heading"
-            lineHeight={1} color="transparent" fontSize={{ base: '52vh', lg: '84vh' }}
-            sx={{ WebkitTextStroke: '2px rgba(255,255,255,0.22)' }}>
+            lineHeight={1} color="transparent" fontSize={{ base: '52vh', lg: '104vh' }}
+            sx={{ WebkitTextStroke: '2px rgba(255, 255, 255, 0.4)' }}>
             {playerData.number}
           </Text>
         </Box>
@@ -340,11 +364,11 @@ export default function Hero() {
           draggable={false}
           position="absolute"
           zIndex={3}
-          left={{ base: '50%', lg: '59%' }}
+          left={{ base: '50%', lg: '40%' }}
           transform="translateX(-50%)"
           top={{ base: '96px', lg: 'auto' }}
           bottom={{ base: 'auto', lg: 0 }}
-          h={{ base: 'calc(64% - 30px)', lg: '88%' }}
+          h={{ base: 'calc(64% - 30px)', lg: '98%' }}
           w="auto"
           maxW="none"
           objectFit="contain"

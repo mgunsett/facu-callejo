@@ -33,6 +33,16 @@ import image9 from '@assets/gallery/image9.webp'
 import image10 from '@assets/gallery/image10.webp'
 import image11 from '@assets/gallery/image11.webp'
 import image12 from '@assets/gallery/image12.webp'
+import image13 from '@assets/gallery/image13.webp'
+import image14 from '@assets/gallery/image14.webp'
+import image15 from '@assets/gallery/image15.webp'
+import image16 from '@assets/gallery/image16.webp'
+import image17 from '@assets/gallery/image17.webp'
+import image18 from '@assets/gallery/image18.webp'
+import image19 from '@assets/gallery/image19.webp'
+import image20 from '@assets/gallery/image20.webp'
+import image21 from '@assets/gallery/image21.webp'
+import image22 from '@assets/gallery/image22.webp'
 //Video
 import photoGraph from '@assets/perfil_video.webp'
 //Prensa
@@ -57,7 +67,7 @@ export const playerData = {
   number: 9,
   position: 'Delantero',
   positionShort: 'DEL',
-  nationality: 'Argentina',
+  nationality: 'Argentino',
   nationalityFlag: argentina,
   age: 34,
   height: '1.78m',
@@ -221,10 +231,10 @@ export const playerData = {
   // (embed del reel de Instagram); abajo, los reels como posteos.
   instagram: { user: 'facu.callejo19', url: 'https://www.instagram.com/facu.callejo19/' },
   highlight: {
-    title:       'Highlights 25/26',
-    source:      'Cusco FC · Temporada 2026',
-    duration:    'Reel',
-    cover:       image7,
+    title:       'Highlights',
+    source:      'Cusco FC · Temporada 25/26',
+    duration:    '9',
+    cover:       image15,
     pos:         '50% 25%',
     instagramId: 'DZN8RUSh3lg',
   },
@@ -296,6 +306,16 @@ export const playerData = {
     { id: 12, src: image12, cat: 'cus', alt: 'Festejo en el campo con la camiseta 9 de Cusco FC' },
     { id: 6,  src: image6,  cat: 'cus', alt: 'Llegada al estadio con el equipo de Cusco FC' },
     { id: 4,  src: image4,  cat: 'ent', alt: 'Entrada en calor antes del partido de Copa Libertadores' },
+    { id: 13, src: image13, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 14, src: image14, cat: 'ent', alt: 'Festejo de gol en el entrenamiento con el equipo' },
+    { id: 15, src: image15, cat: 'ent', alt: 'Tiro al arco en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 16, src: image16, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 17, src: image17, cat: 'ent', alt: 'Festejo de gol en el entrenamiento con el equipo' },
+    { id: 18, src: image18, cat: 'ent', alt: 'Tiro al arco en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 19, src: image19, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 20, src: image20, cat: 'ent', alt: 'Festejo de gol en el entrenamiento con el equipo' },
+    { id: 21, src: image21, cat: 'ent', alt: 'Tiro al arco en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 22, src: image22, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
   ],
 
   socialMedia: [

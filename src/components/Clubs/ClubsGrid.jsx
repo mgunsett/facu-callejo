@@ -266,7 +266,7 @@ export function ClubsGrid() {
           gridColumn={{ base: `span ${spanBase}`, lg: `span ${spanLg}` }}
         >
           {summary.map((s) => (
-            <Flex key={s.label} align="baseline" gap={3}>
+            <Flex key={s.label} align="center" gap={3}>
               <Text
                 fontFamily="heading"
                 fontWeight={400}

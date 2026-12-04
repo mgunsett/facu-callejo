@@ -98,7 +98,7 @@ function Screen({ video }) {
           animation={`${blink} 1.6s ease-in-out infinite`}
           sx={{ '@media (prefers-reduced-motion: reduce)': { animation: 'none' } }}
         />
-        REPLAY
+        YOUTUBE
       </Flex>
 
       {/* Play */}
@@ -321,16 +321,8 @@ export function VideosTransmision() {
       py={{ base: 16, md: 20 }}
       overflow="clip"
     >
-      {/* En escritorio el ancho sale del alto de la pantalla: título + video 16:9
-          entran juntos en el viewport, y los reels acompañan el mismo ancho. */}
-      <Box
-        position="relative"
-        zIndex={1}
-        maxW="1240px"
-        mx="auto"
-        ref={wrapRef}
-        sx={{ '@media (min-width: 48em)': { width: 'min(100%, calc((100svh - 240px) * 16 / 9))', minWidth: 'min(100%, 720px)' } }}
-      >
+      {/* Un poco más angosta que el resto (1400px) para que título + video 16:9 entren en el viewport. */}
+      <Box position="relative" zIndex={1} maxW="1100px" mx="auto" ref={wrapRef}>
         <SectionHeading eyebrow={`Temporada ${new Date().getFullYear()}`} title="Videos" />
 
         <Screen video={video} />

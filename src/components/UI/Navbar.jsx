@@ -2,13 +2,6 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { Box, Flex, Text, Image, chakra } from '@chakra-ui/react'
 import { playerData } from '../../data/playerData'
 
-// ─── Navbar "Botón flotante" (comparador: Navbar C7) ──────────────────
-// Sin barra: arriba a la izquierda el logo (iniciales · dorsal + apellido,
-// con mix-blend difference para leerse sobre cualquier fondo) y arriba a la
-// derecha un botón MENÚ flotante. Al tocarlo, una burbuja crece desde el
-// botón hasta tapar la pantalla y aparecen la foto (cambia según el link),
-// las secciones numeradas y los contactos. La sección activa se marca sola.
-// Mobile: el botón queda arriba a la derecha, a la altura del logo.
 
 const EASE = 'cubic-bezier(0.23,1,0.32,1)'
 
@@ -98,28 +91,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Logo */}
-      <chakra.a
-        href="#hero"
-        onClick={(e) => go(e, '#hero')}
-        aria-label={`Inicio · ${playerData.name} ${playerData.fullName}`}
-        position="fixed"
-        zIndex={96}
-        top={{ base: '16px', lg: '22px' }}
-        left={{ base: '18px', lg: '40px' }}
-        color="white"
-        mixBlendMode="difference"
-        textDecoration="none"
-        fontFamily="heading"
-        fontSize={{ base: '24px', lg: '28px' }}
-        letterSpacing="0.06em"
-        lineHeight={1}
-      >
-        {playerData.initials}·{playerData.number}
-        <Text as="small" display="block" mt="3px" fontFamily="mono" fontSize="10px" fontWeight="600" letterSpacing="0.3em" textTransform="uppercase" opacity={0.8}>
-          {playerData.fullName}
-        </Text>
-      </chakra.a>
+      
 
       {/* Botón flotante */}
       <chakra.button
@@ -273,9 +245,7 @@ export default function Navbar() {
                   fontSize={{ base: '13vw', lg: 'clamp(52px, 6vw, 96px)' }}
                   _focusVisible={{ outline: '2px solid', outlineColor: 'brand.amber', outlineOffset: '2px' }}
                 >
-                  <Text as="small" flexShrink={0} w="30px" fontFamily="mono" fontSize="12px" fontWeight="600" letterSpacing="0.2em" color="brand.amber">
-                    0{i + 1}
-                  </Text>
+                  
                   <Text
                     as="span"
                     display="inline-block"
