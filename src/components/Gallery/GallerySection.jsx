@@ -155,7 +155,7 @@ export default function GalleryMosaico() {
       position="relative"
       bg="brand.dark"
       px={{ base: 4, md: 12, lg: 20 }}
-      py={{ base: 16, md: 28 }}
+      py={{ base: 16, md: 20 }}
     >
       <Box maxW="1400px" mx="auto">
         <Flex data-reveal justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} direction={{ base: 'column', md: 'row' }} gap={5} mb={{ base: 7, md: 9 }}>
@@ -195,11 +195,12 @@ export default function GalleryMosaico() {
           </Flex>
         </Flex>
 
+        {/* Filas atadas también al alto de la pantalla: cada grupo (foto grande + 4) entra entero */}
         <Box
           data-reveal
           display="grid"
           gridTemplateColumns={`repeat(${cols}, 1fr)`}
-          gridAutoRows={{ base: '42vw', md: 'clamp(150px, 15vw, 230px)' }}
+          gridAutoRows={{ base: '42vw', md: 'clamp(140px, min(15vw, 23vh), 230px)' }}
           gridAutoFlow="dense"
           gap={{ base: '6px', md: 2 }}
         >

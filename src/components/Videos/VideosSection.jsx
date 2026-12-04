@@ -132,7 +132,7 @@ function Screen({ video }) {
         right={{ base: 3, md: 6 }}
         bottom={{ base: 3, md: 6 }}
         zIndex={3}
-        h={{ base: '62px', md: '74px' }}
+        h={{ base: '62px', md: '66px', xl: '74px' }}
         borderRadius="6px"
         overflow="hidden"
         boxShadow="0 18px 40px rgba(0,0,0,.55)"
@@ -318,17 +318,26 @@ export function VideosTransmision() {
       position="relative"
       bg="brand.dark"
       px={{ base: 5, md: 12, lg: 20 }}
-      py={{ base: 16, md: 24 }}
+      py={{ base: 16, md: 20 }}
       overflow="clip"
     >
-            <Box position="relative" zIndex={1} maxW="1240px" mx="auto" ref={wrapRef}>
+      {/* En escritorio el ancho sale del alto de la pantalla: título + video 16:9
+          entran juntos en el viewport, y los reels acompañan el mismo ancho. */}
+      <Box
+        position="relative"
+        zIndex={1}
+        maxW="1240px"
+        mx="auto"
+        ref={wrapRef}
+        sx={{ '@media (min-width: 48em)': { width: 'min(100%, calc((100svh - 240px) * 16 / 9))', minWidth: 'min(100%, 720px)' } }}
+      >
         <SectionHeading eyebrow={`Temporada ${new Date().getFullYear()}`} title="Videos" />
 
         <Screen video={video} />
 
         {reels.length > 0 && (
           <>
-            <Flex justify="space-between" align="center" gap={4} mt={{ base: 10, md: 14 }} mb={{ base: 4, md: 6 }}>
+            <Flex justify="space-between" align="center" gap={4} mt={{ base: 10, md: 12 }} mb={{ base: 4, md: 5 }}>
               <Text fontFamily="mono" fontWeight={700} fontSize="15px" letterSpacing="0.42em" textTransform="uppercase">
                 En Instagram
               </Text>

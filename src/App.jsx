@@ -16,8 +16,8 @@ function Landing() {
       <Navbar />
       <Hero />
       <Box position="relative" zIndex={21}>
-        <VideosSection />
         <StatsSection />
+        <VideosSection />
         <GallerySection />
         <PressSection />
         <ContactSection />

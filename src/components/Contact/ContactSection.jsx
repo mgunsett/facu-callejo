@@ -47,7 +47,7 @@ function ContactCard({ card }) {
       display="flex"
       flexDirection="column"
       justifyContent="space-between"
-      minH={{ base: '200px', md: '260px' }}
+      minH={{ base: '180px', md: '240px' }}
       p={{ base: '22px', md: '30px' }}
       bg={hl ? 'brand.amber' : '#111111'}
       border="1px solid"
@@ -123,7 +123,7 @@ export function ContactSection() {
   }, [])
 
   return (
-    <Box as="section" id="contact" ref={sectionRef} position="relative" bg="brand.dark" px={{ base: 5, md: 12, lg: 20 }} py={{ base: 16, md: 24 }}>
+    <Box as="section" id="contact" ref={sectionRef} position="relative" bg="brand.dark" px={{ base: 5, md: 12, lg: 20 }} py={{ base: 16, md: 20 }}>
       <Box maxW="1400px" mx="auto">
         <Box data-reveal>
           <SectionHeading eyebrow="Hablemos" title="Contacto" />

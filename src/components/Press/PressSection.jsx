@@ -86,11 +86,11 @@ export function PressSection() {
   const item = press[shown]
 
   return (
-    <Box as="section" id="prensa" ref={sectionRef} position="relative" bg="brand.dark" px={{ base: 5, md: 12, lg: 20 }} py={{ base: 16, md: 24 }} overflow="clip">
+    <Box as="section" id="prensa" ref={sectionRef} position="relative" bg="brand.dark" px={{ base: 5, md: 12, lg: 20 }} py={{ base: 16, md: 20 }} overflow="clip">
       <Box maxW="1400px" mx="auto">
         <Flex data-reveal justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} direction={{ base: 'column', md: 'row' }} gap={{ base: 0, md: 6 }}>
-          <SectionHeading eyebrow="En los medios" title="Prensa" mb={{ base: 4, md: 14 }} />
-          <Text maxW="40ch" mb={{ base: 8, md: 14 }} fontSize="15px" lineHeight={1.55} color="brand.gray">
+          <SectionHeading eyebrow="En los medios" title="Prensa" mb={{ base: 4, md: 10 }} />
+          <Text maxW="40ch" mb={{ base: 8, md: 10 }} fontSize="15px" lineHeight={1.55} color="brand.gray">
             Lo que se dijo de {playerData.name.charAt(0)}{playerData.name.slice(1).toLowerCase()} en la Liga 1 y la Copa Libertadores. Elegí un medio para ver su nota.
           </Text>
         </Flex>
@@ -104,11 +104,10 @@ export function PressSection() {
           aria-live="polite"
           position="relative"
           w="100%"
-          maxH={{ md: '78vh' }}
+          sx={{ aspectRatio: { base: '4 / 5', md: '4 / 3', lg: '16 / 9' }, isolation: 'isolate', '@media (min-width: 48em)': { maxHeight: 'max(420px, calc(100svh - 300px))' } }}
           borderRadius="14px"
           overflow="hidden"
           bg="black"
-          sx={{ aspectRatio: { base: '4 / 5', md: '4 / 3', lg: '16 / 9' }, isolation: 'isolate' }}
         >
           <Image
             src={item.photo}

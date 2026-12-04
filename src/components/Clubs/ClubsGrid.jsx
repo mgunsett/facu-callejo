@@ -44,7 +44,7 @@ function GoalsBadge({ goals, isCur }) {
     <Box textAlign="right" position="relative" lineHeight={1}>
       <Text
         fontFamily="heading"
-        fontSize={{ base: '40px', md: '58px' }}
+        fontSize={{ base: '40px', md: '52px' }}
         lineHeight={0.85}
         color={isCur ? 'brand.ink' : 'brand.amber'}
         sx={{ fontVariantNumeric: 'tabular-nums' }}
@@ -110,8 +110,8 @@ function ClubTile({ club, index }) {
       bg={isCur ? 'brand.amber' : BG}
       color={isCur ? 'brand.ink' : 'brand.bone'}
       px={{ base: 4, md: 6 }}
-      py={{ base: '18px', md: '26px' }}
-      minH={{ base: '210px', md: '270px' }}
+      py={{ base: '18px', md: '22px' }}
+      minH={{ base: '190px', md: '220px' }}
       display="flex"
       flexDirection="column"
       justifyContent="space-between"
@@ -132,7 +132,7 @@ function ClubTile({ club, index }) {
         position="absolute"
         right={{ base: '-24px', md: '-34px' }}
         bottom={{ base: '-24px', md: '-34px' }}
-        boxSize={{ base: '130px', md: '190px' }}
+        boxSize={{ base: '130px', md: '160px' }}
         objectFit="contain"
         pointerEvents="none"
         filter={isCur ? 'grayscale(1)' : 'grayscale(1) contrast(1.1)'}
@@ -146,14 +146,14 @@ function ClubTile({ club, index }) {
           src={club.logo}
           alt={`Escudo de ${club.name}`}
           loading="lazy"
-          boxSize={{ base: '50px', md: '72px' }}
+          boxSize={{ base: '50px', md: '60px' }}
           objectFit="contain"
           transition={`transform .4s ${EASE}`}
         />
         <GoalsBadge goals={club.goals} isCur={isCur} />
       </Flex>
 
-      <Box position="relative" mt={4}>
+      <Box position="relative" mt={3}>
         <Flex align="center" gap={2} wrap="wrap">
           <Text fontFamily="mono" fontSize="12px" fontWeight="bold" letterSpacing="0.16em" color={isCur ? 'rgba(10,10,10,0.75)' : 'brand.gray'}>
             {club.years}
@@ -176,7 +176,7 @@ function ClubTile({ club, index }) {
             </Text>
           )}
         </Flex>
-        <Text as="h3" mt={{ base: 2, md: 3 }} fontFamily="heading" fontWeight={400} fontSize={{ base: '21px', md: '28px' }} textTransform="uppercase" lineHeight={1.05}>
+        <Text as="h3" mt={2} fontFamily="heading" fontWeight={400} fontSize={{ base: '21px', md: '26px' }} textTransform="uppercase" lineHeight={1.05}>
           {club.name}
         </Text>
         <Text mt="6px" fontFamily="mono" fontSize="11px" letterSpacing="0.2em" textTransform="uppercase" color={isCur ? 'rgba(10,10,10,0.7)' : 'brand.gray'}>
@@ -234,7 +234,7 @@ export function ClubsGrid() {
   }, [])
 
   return (
-    <Box id="clubes" role="region" aria-labelledby="clubes-title" mt={{ base: 16, lg: 24 }} ref={wrapRef}>
+    <Box id="clubes" role="region" aria-labelledby="clubes-title" mt={{ base: 16, lg: 20 }} ref={wrapRef}>
       <Box mb={7}>
         <Text fontFamily="mono" fontSize="11px" fontWeight={700} color="brand.bone" textTransform="uppercase" letterSpacing="0.24em">
           Trayectoria
@@ -259,7 +259,7 @@ export function ClubsGrid() {
           data-tile
           bg={PANEL}
           px={{ base: 5, md: 8 }}
-          py={{ base: 6, md: 8 }}
+          py={{ base: 6, md: 6 }}
           align="center"
           wrap="wrap"
           gap={{ base: '18px 28px', md: '20px 48px' }}
@@ -270,7 +270,7 @@ export function ClubsGrid() {
               <Text
                 fontFamily="heading"
                 fontWeight={400}
-                fontSize={s.strong ? { base: '56px', md: '80px' } : { base: '40px', md: '56px' }}
+                fontSize={s.strong ? { base: '56px', md: '68px' } : { base: '40px', md: '50px' }}
                 lineHeight={0.9}
                 color={s.strong ? 'brand.amber' : 'brand.bone'}
               >
