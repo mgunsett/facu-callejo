@@ -1,62 +1,100 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="color-scheme" content="dark" />
 
     <!-- SEO básico -->
-     <link rel="icon" href="/favicon.svg " />
-    <title>Facundo Callejo | Jugador Profesional </title>
-    <meta name="description" content="Sitio oficial de Facundo Callejo, delantero argentino de Cusco FC de Perú. Estadísticas, highlights, galería y contacto profesional." />
-    <meta name="keywords" content="Facundo Callejo, facu callejo, callejo, torero, delantero, Cusco FC, fútbol argentino,  goleador, Liga 1, highlights, goles peru, goleador pero, goleador liga 1" />
+    <title>Facundo Callejo | Delantero de Cusco FC, goleador de la Liga 1</title>
+    <meta name="description" content="Sitio oficial de Facundo Callejo, delantero argentino de Cusco FC y goleador de la Liga 1 2025. Estadísticas, trayectoria, videos, fotos, prensa y contacto." />
     <meta name="author" content="Facundo Callejo" />
-    <link rel="canonical" href="https://facundo-callejo.netlify.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://facundocallejo.com/" />
 
-    <!-- Open Graph -->
+    <!-- Íconos (logo del footer: FC_) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Facundo Callejo — Jugador Profesional" />
-    <meta property="og:description" content="Estadísticas, highlights y galería del delantero argentino de Cusco FC de Perú." />
-    <meta property="og:url" content="https://facundo-callejo.netlify.app/" />
-    <meta property="og:image" content="https://facundo-callejo.netlify.app/og-image.webp" />
+    <meta property="og:site_name" content="Facundo Callejo" />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="Facundo Callejo — Sitio Oficial" />
+    <meta property="og:url" content="https://facundocallejo.com/" />
+    <meta property="og:title" content="Facundo Callejo | Delantero de Cusco FC, goleador de la Liga 1" />
+    <meta property="og:description" content="Estadísticas, trayectoria, videos, fotos, prensa y contacto del delantero argentino de Cusco FC, goleador de la Liga 1 2025." />
+    <meta property="og:image" content="https://facundocallejo.com/og-image.jpg" />
+    <meta property="og:image:secure_url" content="https://facundocallejo.com/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Facundo Callejo festeja un gol con la camiseta de Cusco FC, junto a su nombre, su club y su posición" />
+    <meta property="profile:first_name" content="Facundo" />
+    <meta property="profile:last_name" content="Callejo" />
+    <meta property="profile:username" content="facu.callejo19" />
 
-    <!-- Twitter Card -->
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Facundo Callejo — Jugador Profesional" />
-    <meta name="twitter:description" content="Sitio oficial del delantero argentino de Cusco FC de Perú. Estadísticas, highlights y contacto." />
-    <meta name="twitter:image" content="https://facundo-callejo.netlify.app/og-image.webp" />
+    <meta name="twitter:title" content="Facundo Callejo | Delantero de Cusco FC, goleador de la Liga 1" />
+    <meta name="twitter:description" content="Estadísticas, trayectoria, videos, fotos, prensa y contacto del delantero argentino de Cusco FC, goleador de la Liga 1 2025." />
+    <meta name="twitter:image" content="https://facundocallejo.com/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Facundo Callejo festeja un gol con la camiseta de Cusco FC, junto a su nombre, su club y su posición" />
 
-    <!-- Schema.org JSON-LD -->
+    <!-- Datos estructurados: sitio + página de perfil + persona -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Facundo Callejo",
-      "alternateName": "Facundo Callejo",
-      "jobTitle": "Futbolista Profesional",
-      "description": "Delantero argentino que actualmente juega en Cusco FC de Perú, Liga Dimayor." ,
-      "nationality": {
-        "@type": "Country",
-        "name": "Argentina"
-      },
-      "birthDate": "1996-04-25",
-      "birthPlace": {
-        "@type": "Place",
-        "name": "Rosario, Santa Fe, Argentina"
-      },
-      "height": "1.78 m",
-      "weight": "75 kg",
-      "affiliation": {
-        "@type": "SportsTeam",
-        "name": "Cusco FC",
-        "sport": "Fútbol"
-      },
-      "url": "https://facundo-callejo.netlify.app/",
-      "sameAs": [
-        "https://www.instagram.com/facundocallejo/",
-        "https://www.transfermarkt.com.ar/facundo-callejo/profil/spieler/337921"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://facundocallejo.com/#website",
+          "url": "https://facundocallejo.com/",
+          "name": "Facundo Callejo",
+          "inLanguage": "es-AR"
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://facundocallejo.com/#profile",
+          "url": "https://facundocallejo.com/",
+          "name": "Facundo Callejo | Delantero de Cusco FC, goleador de la Liga 1",
+          "inLanguage": "es-AR",
+          "isPartOf": { "@id": "https://facundocallejo.com/#website" },
+          "primaryImageOfPage": "https://facundocallejo.com/og-image.jpg",
+          "mainEntity": { "@id": "https://facundocallejo.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://facundocallejo.com/#person",
+          "name": "Facundo Callejo",
+          "givenName": "Facundo",
+          "familyName": "Callejo",
+          "alternateName": ["Facu Callejo", "Facundo Julián Callejo"],
+          "jobTitle": "Futbolista profesional, delantero",
+          "description": "Delantero argentino de Cusco FC. Goleador de la Liga 1 de Perú 2025 con 25 goles y goleador de la Serie B de Ecuador 2023 con Macará.",
+          "image": "https://facundocallejo.com/og-image.jpg",
+          "url": "https://facundocallejo.com/",
+          "birthDate": "1992-07-02",
+          "birthPlace": { "@type": "Place", "name": "Tandil, Buenos Aires, Argentina" },
+          "nationality": { "@type": "Country", "name": "Argentina" },
+          "height": { "@type": "QuantitativeValue", "value": 1.78, "unitCode": "MTR" },
+          "weight": { "@type": "QuantitativeValue", "value": 68, "unitCode": "KGM" },
+          "memberOf": { "@type": "SportsTeam", "name": "Cusco FC", "sport": "Fútbol" },
+          "affiliation": { "@type": "SportsTeam", "name": "Cusco FC", "sport": "Fútbol" },
+          "award": [
+            "Goleador de la Liga 1 de Perú 2025 (25 goles)",
+            "Once ideal de la Liga 1 de Perú 2025",
+            "Goleador de la Serie B de Ecuador 2023 (18 goles)",
+            "Ascenso a la Serie A de Ecuador 2023 con Macará"
+          ],
+          "sameAs": [
+            "https://www.instagram.com/facu.callejo19/",
+            "https://www.transfermarkt.com.ar/facundo-callejo/profil/spieler/268031",
+            "https://es.wikipedia.org/wiki/Facundo_Callejo"
+          ]
+        }
       ]
     }
     </script>
@@ -71,6 +109,10 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <h1>Facundo Callejo</h1>
+      <p>Sitio oficial de Facundo Callejo, delantero argentino de Cusco FC y goleador de la Liga 1 de Perú 2025. Activá JavaScript para ver estadísticas, trayectoria, videos, fotos, prensa y contacto.</p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

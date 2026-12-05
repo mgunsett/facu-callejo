@@ -4,6 +4,7 @@ import { IoMdStats } from 'react-icons/io'
 
 //Hero
 import polaco1 from '@assets/polaco1.webp'
+import polaco3 from '@assets/polaco3-stats.webp'
 
 import argentina from '@assets/argentina.webp'
 import cusco from '@assets/escudo_cusco.webp'
@@ -32,6 +33,16 @@ import image9 from '@assets/gallery/image9.webp'
 import image10 from '@assets/gallery/image10.webp'
 import image11 from '@assets/gallery/image11.webp'
 import image12 from '@assets/gallery/image12.webp'
+import image13 from '@assets/gallery/image13.webp'
+import image14 from '@assets/gallery/image14.webp'
+import image15 from '@assets/gallery/image15.webp'
+import image16 from '@assets/gallery/image16.webp'
+import image17 from '@assets/gallery/image17.webp'
+import image18 from '@assets/gallery/image18.webp'
+import image19 from '@assets/gallery/image19.webp'
+import image20 from '@assets/gallery/image20.webp'
+import image21 from '@assets/gallery/image21.webp'
+import image22 from '@assets/gallery/image22.webp'
 //Video
 import photoGraph from '@assets/perfil_video.webp'
 //Prensa
@@ -50,12 +61,13 @@ const fullName = 'CALLEJO'
 export const playerData = {
   name,
   fullName,
+  menuPortrait: image8,
   initials: `${name[0]}${fullName[0]}`, // iniciales para logos (PF)
   displayName: `${name} ${fullName}`,   // nombre completo para textos legales / alt
   number: 9,
   position: 'Delantero',
   positionShort: 'DEL',
-  nationality: 'Argentina',
+  nationality: 'Argentino',
   nationalityFlag: argentina,
   age: 34,
   height: '1.78m',
@@ -66,6 +78,10 @@ export const playerData = {
   currentClub: 'Cusco FC',
   logoCurrentClub: cusco,
   image: polaco1,
+  heroCutout: polaco1,
+  statsCutout: polaco3,
+  statsCutoutAlt: 'Facundo Callejo sonríe arrodillado con la camiseta de Cusco FC',
+  heroCutoutAlt: 'Facundo Callejo festeja un gol con el dedo en alto y la camiseta de Cusco FC',
   
 
   stats: [
@@ -93,14 +109,18 @@ export const playerData = {
       country: 'Perú',
       years:   '2025 — Actualidad',
       logo:    cusco,
+      goals:   41,
+      topScorer: ['Goleador Liga 1 Perú 2025 · 25 goles'],
       titles:  [],
-      info:    'Goleador de la Liga 1 Perú 2025 con 25 goles',
+      info:    '',
     },
     {
       name:    'S.D Aucas',
       country: 'Ecuador',
       years:   '2024',
       logo:    escudoAucas,
+      goals:   3,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -109,6 +129,8 @@ export const playerData = {
       country: 'Bolivia',
       years:   '2024',
       logo:    escudoPotosi,
+      goals:   6,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -117,14 +139,18 @@ export const playerData = {
       country: 'Ecuador',
       years:   '2023',
       logo:    escudoMacara,
+      goals:   18,
+      topScorer: ['Goleador Serie B Ecuador 2023 · 18 goles'],
       titles:  ['Ascenso a Serie A Ecuador 2023'],
-      info:    'Goleador de la Serie B Ecuador 2023 con 18 goles',
+      info:    '',
     },
     {
       name:    'Temperley',
       country: 'Argentina',
       years:   '2021 — 2022',
       logo:    escudoTemperley,
+      goals:   6,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -133,6 +159,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2019 — 2020',
       logo:    escudoAllboys,
+      goals:   1,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -141,6 +169,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2014 / 2018 — 2019',
       logo:    escudoGimnasiaJujuy,
+      goals:   9,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -149,6 +179,8 @@ export const playerData = {
       country: 'Venezuela',
       years:   '2018',
       logo:    escudoCarabobo,
+      goals:   1,
+      topScorer: [],
       titles:  [],
       info:    '',
     },
@@ -157,6 +189,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2016 — 2017',
       logo:    escudoSantamarina,
+      goals:   2,
+      topScorer: [],
       titles:  [],
       info:    'Préstamo',
     },
@@ -165,6 +199,8 @@ export const playerData = {
       country: 'Argentina',
       years:   '2016',
       logo:    escudoPatronato,
+      goals:   0,
+      topScorer: [],
       titles:  [],
       info:    'Préstamo',
     },
@@ -173,6 +209,8 @@ export const playerData = {
       country: 'Ecuador',
       years:   '2015',
       logo:    escudoLigaLoja,
+      goals:   5,
+      topScorer: [],
       titles:  [],
       info:    'Préstamo',
     },
@@ -181,84 +219,103 @@ export const playerData = {
       country: 'Argentina',
       years:   '2013 — 2017',
       logo:    escudoColon,
+      goals:   3,
+      topScorer: [],
       titles:  [],
       info:    'Debut profesional vs Arsenal de Sarandí 2013',
     },
   ],
 
-  videos: [
-    {
-      id: 'v1',
-      instagramId: 'DZN8RUSh3lg',
-      title: 'Highlights 25/26',
-      fullTitle: 'Facundo Callejo | Jugadas destacadas 2026',
-      season: 'GOLES',
-      league: 'highlights',
-      thumbnail: image7,
-      cover: image7,
-      category: 'Highlights',
-    },
-    {
-      id: 'v2',
-      instagramId: 'DTjD4rUEXrh',
-      title: "Goleador Torneo '25",
-      fullTitle: 'Facundo Callejo | Compilado de goles',
-      season: 'Compilado',
-      league: 'CONMEBOL Libertadores 2025',
-      thumbnail: image1,
-      cover: image8,
-      category: 'Goles',
-    },
-    {
-      id: 'v3',
-      instagramId: 'DVHk567kTIT',
-      title: 'Gol de la fecha 4',
-      fullTitle: 'Facundo Callejo | Asistencias y juego',
-      season: 'Cusco FC',
-      league: 'Liga 1 Perú 2025',
-      thumbnail: image4,
-      cover: image12,
-      category: 'Goles',
-    },
+  // ─── VIDEOS (Transmisión) ───────────────────────────────────────
+  // El principal se ve como una repetición de TV y se reproduce en el lugar
+  // (embed del reel de Instagram); abajo, los reels como posteos.
+  instagram: { user: 'facu.callejo19', url: 'https://www.instagram.com/facu.callejo19/' },
+  highlight: {
+    title:       'Highlights',
+    source:      'Cusco FC · Temporada 25/26',
+    duration:    '9',
+    cover:       image15,
+    pos:         '50% 25%',
+    instagramId: 'DZN8RUSh3lg',
+  },
+  reels: [
+    { title: "Goleador Torneo '25", tag: 'Compilado de goles', cover: image10, pos: '50% 30%', url: 'https://www.instagram.com/reel/DTjD4rUEXrh/' },
+    { title: 'Gol de la fecha 4',    tag: 'Liga 1 Perú',        cover: image9,  pos: '50% 35%', url: 'https://www.instagram.com/reel/DVHk567kTIT/' },
+    { title: 'Highlights 25/26',     tag: 'Jugadas destacadas', cover: image3,  pos: '40% 30%', url: 'https://www.instagram.com/reel/DZN8RUSh3lg/' },
   ],
 
+  // ─── PRENSA (Zócalo) ────────────────────────────────────────────
+  // headline: titular corto del zócalo · stat / statLabel: el dato del recuadro amarillo.
   press: [
     {
-      media: 'Liga1 TeApuesto',
-      logo:  logo3,
-      title: '𝗘𝗹 𝗱𝘂𝗲𝗻̃𝗼 𝗱𝗲𝗹 𝗮́𝗿𝗲𝗮 🐂 \n Facundo Callejo posa con su premio de Goleador de la #Liga1TeApuesto 2025🏆',
-      date:  'Enero 2026',
-      url:   'https://www.instagram.com/p/DTbFwb2lNrQ/?hl=es',
+      media:     'Liga 1 Te Apuesto',
+      logo:      logo3,
+      title:     'El dueño del área: Facundo Callejo posa con su premio de Goleador de la Liga 1 Te Apuesto 2025',
+      headline:  'El dueño del área',
+      date:      'Ene 2026',
+      photo:     image5,
+      photoPos:  '50% 30%',
+      stat:      '25',
+      statLabel: 'goles en la Liga 1 2025',
+      featured:  true,
+      url:       'https://www.instagram.com/p/DTbFwb2lNrQ/',
     },
     {
-      media: 'FC26 Perú',
-      logo:  logo2,
-      title: '🏅𝐓𝐄𝐀𝐌 𝐎𝐅 𝐓𝐇𝐄 𝐘𝐄𝐀𝐑 - 𝐋𝐈𝐆𝐀 𝟏 𝟐𝟎𝟐𝟓. Facundo Callejo dentro del 11 ideal de la 🏆@liga1teapuesto',
-      date:  'Enero 2026',
-      url:   'https://www.instagram.com/p/DTZYetHjeLH/?hl=es',
+      media:     'FC26 Perú',
+      logo:      logo2,
+      title:     'Team of the Year Liga 1 2025: Facundo Callejo dentro del 11 ideal de la Liga 1',
+      headline:  'En el 11 ideal de la Liga 1',
+      date:      'Ene 2026',
+      photo:     image7,
+      photoPos:  '50% 25%',
+      stat:      '11',
+      statLabel: 'ideal del año',
+      url:       'https://www.instagram.com/p/DTZYetHjeLH/',
     },
     {
-      media: 'ESPN Deportes',
-      logo:  logo1,
-      title: 'Facundo Callejo alcanzó el Top 5 de máximos goleadores de Cusco FC (exReal Garcilaso) con 25 anotaciones',
-      date:  'Diciembre 2025',
-      url:   'https://www.espn.com.ar/futbol/peru/nota/_/id/15678024/facundo-callejo-vs-jhonny-vidales-goleador-de-la-liga-1-de-peru',
+      media:     'ESPN',
+      logo:      logo1,
+      title:     'Facundo Callejo alcanzó el Top 5 de máximos goleadores de Cusco FC (ex Real Garcilaso) con 25 anotaciones',
+      headline:  'Top 5 histórico de Cusco FC',
+      date:      'Dic 2025',
+      photo:     image11,
+      photoPos:  '50% 30%',
+      stat:      'Top 5',
+      statLabel: 'goleadores del club',
+      url:       'https://www.espn.com.ar/futbol/peru/nota/_/id/15678024/facundo-callejo-vs-jhonny-vidales-goleador-de-la-liga-1-de-peru',
     },
   ],
 
+  // ─── GALERÍA (Mosaico) ──────────────────────────────────────────
+  // Las primeras fotos son las que se ven sin abrir "Ver más": poner ahí las mejores.
+  galleryCats: [
+    { key: 'cus', label: 'Cusco FC' },
+    { key: 'lib', label: 'Copa Libertadores' },
+    { key: 'ent', label: 'Entrenamiento' },
+  ],
   gallery: [
-    { id: 1, src: image1, alt: 'Facu Callejo', caption: 'Liga Profesional 2024', category: 'Partido', aspect: 'wide' },
-    { id: 2, src: image2, alt: 'Facu Callejo', caption: 'Festejo ante Racing',    category: 'Festejo', aspect: 'tall' },
-    { id: 3, src: image3, alt: 'Facu Callejo', caption: 'Pretemporada 2025',       category: 'Entrenamiento', aspect: 'square' },
-    { id: 4, src: image4, alt: 'Facu Callejo', caption: 'Copa Argentina 2024',     category: 'Partido', aspect: 'wide' },
-    { id: 5, src: image5, alt: 'Facu Callejo', caption: 'Plantel Talleres 2024',   category: 'Equipo',  aspect: 'wide' },
-    { id: 6, src: image6, alt: 'Facu Callejo', caption: 'Foto oficial 2024',       category: 'Retrato', aspect: 'tall' },
-    { id: 7, src: image7, alt: 'Facu Callejo', caption: 'Liga Profesional 2025', category: 'Partido', aspect: 'wide' },
-    { id: 8, src: image8, alt: 'Facu Callejo', caption: 'Copa Libertadores 2025', category: 'Partido', aspect: 'wide' },
-    { id: 9, src: image9, alt: 'Facu Callejo', caption: 'Festejo ante Nacional', category: 'Festejo', aspect: 'tall' },
-    { id: 10, src: image10, alt: 'Facu Callejo', caption: 'Pretemporada 2025', category: 'Entrenamiento', aspect: 'square' },
-    { id: 11, src: image11, alt: 'Facu Callejo', caption: 'Copa Argentina 2025', category: 'Partido', aspect: 'wide' },
-    { id: 12, src: image12, alt: 'Facu Callejo', caption: 'Plantel Talleres 2025', category: 'Equipo', aspect: 'wide' },
+    { id: 11, src: image11, cat: 'cus', alt: 'Festejo de gol de Cusco FC frente a la tribuna' },
+    { id: 8,  src: image8,  cat: 'cus', alt: 'Festejo con la camiseta negra de Cusco FC' },
+    { id: 3,  src: image3,  cat: 'lib', alt: 'Salto en el área ante Estudiantes por la Copa Libertadores' },
+    { id: 5,  src: image5,  cat: 'cus', alt: 'Festejo de rodillas con la cinta de capitán' },
+    { id: 10, src: image10, cat: 'cus', alt: 'Festejo señalando al cielo ante Universitario' },
+    { id: 1,  src: image1,  cat: 'lib', alt: 'Conducción ante Estudiantes en la Copa Libertadores' },
+    { id: 7,  src: image7,  cat: 'cus', alt: 'Corre a festejar con el dedo en alto' },
+    { id: 2,  src: image2,  cat: 'lib', alt: 'Formación con la terna arbitral en la Copa Libertadores' },
+    { id: 9,  src: image9,  cat: 'cus', alt: 'Grito de gol de rodillas en el estadio' },
+    { id: 12, src: image12, cat: 'cus', alt: 'Festejo en el campo con la camiseta 9 de Cusco FC' },
+    { id: 6,  src: image6,  cat: 'cus', alt: 'Llegada al estadio con el equipo de Cusco FC' },
+    { id: 4,  src: image4,  cat: 'ent', alt: 'Entrada en calor antes del partido de Copa Libertadores' },
+    { id: 13, src: image13, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 14, src: image14, cat: 'ent', alt: 'Festejo de gol en el entrenamiento con el equipo' },
+    { id: 15, src: image15, cat: 'ent', alt: 'Tiro al arco en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 16, src: image16, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 17, src: image17, cat: 'ent', alt: 'Festejo de gol en el entrenamiento con el equipo' },
+    { id: 18, src: image18, cat: 'ent', alt: 'Tiro al arco en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 19, src: image19, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 20, src: image20, cat: 'ent', alt: 'Festejo de gol en el entrenamiento con el equipo' },
+    { id: 21, src: image21, cat: 'ent', alt: 'Tiro al arco en el entrenamiento con la camiseta de Cusco FC' },
+    { id: 22, src: image22, cat: 'ent', alt: 'Conducción en el entrenamiento con la camiseta de Cusco FC' },
   ],
 
   socialMedia: [
@@ -288,15 +345,17 @@ export const playerData = {
       image:       moon,
       handle:     '@moonsportsgroup_',
       url:        'https://www.instagram.com/moonsportsgroup_/',
-      hoverColor: 'rgba(139,69,19,0.18)',
+      hoverColor: 'rgba(224,203,134,0.18)',
+      for:        'Clubes y transferencias',
     },
     {
       title:      'Contacto Marketing',
-      label:      'led sports marketing',
+      label:      'LED Sports',
       image: ledsports,
       handle:     '@_ledsports',
       url:        'https://www.instagram.com/_ledsports/',
-      hoverColor: 'rgba(212,168,75,0.18)',
+      hoverColor: 'rgba(239,227,194,0.14)',
+      for:        'Marcas y acciones comerciales',
     },
   ],
 }

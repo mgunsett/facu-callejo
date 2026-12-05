@@ -1,211 +1,272 @@
-import { useRef, useEffect } from 'react'
-import { Box, Grid, Text, Flex, VStack, HStack, Link, Image, useToken } from '@chakra-ui/react'
-import { FaStar } from 'react-icons/fa'
+import { useEffect, useRef, useState } from 'react'
+import { Box, Flex, Text, Image } from '@chakra-ui/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import useScrubReveal from '../../hooks/useScrubReveal'
+
 import { playerData } from '../../data/playerData'
+import SectionHeading from '../UI/SectionHeading'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function getInitials(name = '') {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase()
+// Prensa "Zócalo" (kit oscuro, tomada del modelo de Ivan Colman): cada nota es el gráfico de una
+// transmisión. La foto en blanco y negro a todo el ancho y un zócalo de vidrio con el medio, la
+// fecha, el titular corto y un recuadro dorado con un dato. Debajo, un canal por medio para cambiar
+// la nota: el zócalo vuelve a entrar con un barrido y la foto se funde. Con teclado, sin animación.
+
+const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)'
+const HOVER = '@media (hover: hover) and (pointer: fine)'
+const initials = (n) => {
+  const w = n.split(/\s+/)
+  return w.length > 1 ? w.map((x) => x[0]).join('').slice(0, 3).toUpperCase() : n.slice(0, 4).toUpperCase()
 }
 
-function Stars({ count = 5 }) {
+function MediaLogo({ item, size }) {
+  if (item.logo) return <Image src={item.logo} alt="" w={size} h={size} objectFit="contain" />
   return (
-    <HStack spacing={1}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Box key={i} as={FaStar} boxSize="14px"
-          color={i < count ? 'brand.amber' : 'whiteAlpha.200'} 
-          _groupHover={{ color: 'brand.dorado' }}
-          />
-      ))}
-    </HStack>
+    <Text as="span" fontFamily="heading" fontSize={size === '48px' ? { base: '17px', md: '24px' } : '16px'} lineHeight={1} letterSpacing="0.02em">
+      {initials(item.media)}
+    </Text>
   )
 }
 
-function PressCard({ article, index }) {
-  const cardRef = useRef(null)
-  const [panel, brownDark, amber, amberLight] = useToken('colors', ['brand.panel', 'brand.brownDark', 'brand.amber', 'brand.amberLight'])
+export function PressSection() {
+  const press = playerData.press
+  const sectionRef = useRef(null)
+  const tabsRef = useRef(null)
+  const first = Math.max(0, press.findIndex((p) => p.featured))
+  const [cur, setCur] = useState(first)
+  const [shown, setShown] = useState(first) // la nota que se ve (cambia a mitad del barrido)
+  const [wipe, setWipe] = useState(false)
+  const timer = useRef(null)
+
+  const select = (i, animate = true) => {
+    if (i === cur) return
+    setCur(i)
+    clearTimeout(timer.current)
+    if (!animate) {
+      setWipe(false)
+      setShown(i)
+      return
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    setWipe(true)
+    timer.current = setTimeout(() => {
+      setShown(i)
+      requestAnimationFrame(() => setWipe(false))
+    }, reduce ? 120 : 180)
+  }
+
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const onKeyDown = (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (!d) return
+    e.preventDefault()
+    const n = (cur + d + press.length) % press.length
+    select(n, false)
+    const tab = tabsRef.current?.children[n]
+    tab?.focus()
+    tabsRef.current?.scrollTo({ left: tab.offsetLeft - 24 })
+  }
 
   useEffect(() => {
+    const el = sectionRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
-      gsap.fromTo(cardRef.current,
-        { y: 40, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.8,
-          delay: index * 0.12,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: cardRef.current, start: 'top 88%', once: true },
-        }
+      gsap.fromTo(
+        '[data-reveal]',
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 78%', once: true } }
       )
-    })
+    }, el)
     return () => ctx.revert()
-  }, [index])
+  }, [])
+
+  if (!press?.length) return null
+  const item = press[shown]
 
   return (
-    <Box ref={cardRef} role="group" style={{ opacity: 0 }}>
-      {/* Burbuja */}
-      <Box
-        as={Link}
-        href={article.url}
-        isExternal
-        display="block"
-        textDecoration="none"
-        bg="brand.dark"
-        border="1px solid"
-        borderColor="brand.amberLight"
-        borderRadius="lg"
-        p={6}
-        position="relative"
-        transition="border-color 0.35s, transform 0.35s, background 0.35s"
-        _after={{
-          content: '""', position: 'absolute', bottom: '-10px', left: 8,
-          w: 0, h: 0,
-          borderLeft: '10px solid transparent',
-          borderRight: '10px solid transparent',
-          borderTop: `10px solid ${amberLight}`,
-          filter: 'drop-shadow(0 1px 0 rgba(255,255,255,0.06))',
-          _groupHover: { borderTopColor: amber },
-        }}
-        _groupHover={{
-          borderColor: 'brand.amber',
-          transform: 'translateY(-4px)',
-          bg: '#bda78e1a',
-          _before: { width: '40px' },
-          textDecoration: 'none',
-        }}
-      >
-        <VStack align="start" spacing={4}>
-          <Flex justify="space-between" align="center" w="100%">
-            <Stars count={article.rating ?? 5} />
-            <Box
-              px={2.5} py={1}
-              bg="transparent"
-              border="1px solid"
-              borderColor="brand.amber"
-              borderRadius="sm"
-              transition="border-color 0.35s, background 0.35s"
-              _groupHover={{ bg: '#bda78e65' }}
-              >
-                <Text fontFamily="mono" fontSize="9px" color="brand.amber"
-                textTransform="uppercase" letterSpacing="0.18em"
-                _groupHover={{ color: 'brand.bone'}}
-                >
-                {article.media}
-              </Text>
-            </Box>
+    <Box as="section" id="prensa" ref={sectionRef} position="relative" bg="brand.dark" px={{ base: 5, md: 12, lg: 20 }} py={{ base: 16, md: 20 }} overflow="clip">
+      <Box maxW="1400px" mx="auto">
+        <Flex data-reveal justify="space-between" align={{ base: 'flex-start', md: 'flex-end' }} direction={{ base: 'column', md: 'row' }} gap={{ base: 0, md: 6 }}>
+          <SectionHeading eyebrow="En los medios" title="Prensa" mb={{ base: 4, md: 10 }} />
+          <Text maxW="40ch" mb={{ base: 8, md: 10 }} fontSize="15px" lineHeight={1.55} color="brand.gray">
+            Lo que se dijo de {playerData.name.charAt(0)}{playerData.name.slice(1).toLowerCase()} en la Liga 1 y la Copa Libertadores. Elegí un medio para ver su nota.
+          </Text>
+        </Flex>
+
+        {/* Pantalla */}
+        <Box
+          data-reveal
+          id="press-tv"
+          role="tabpanel"
+          aria-labelledby={`press-tab-${cur}`}
+          aria-live="polite"
+          position="relative"
+          w="100%"
+          sx={{ aspectRatio: { base: '4 / 5', md: '4 / 3', lg: '16 / 9' }, isolation: 'isolate', '@media (min-width: 48em)': { maxHeight: 'max(420px, calc(100svh - 300px))' } }}
+          borderRadius="14px"
+          overflow="hidden"
+          bg="black"
+        >
+          <Image
+            src={item.photo}
+            alt=""
+            position="absolute"
+            inset={0}
+            w="100%"
+            h="100%"
+            objectFit="cover"
+            objectPosition={item.photoPos || '50% 30%'}
+            filter={wipe ? 'grayscale(1) blur(6px) brightness(.78)' : 'grayscale(1) contrast(1.08) brightness(.78)'}
+            opacity={wipe ? 0 : 1}
+            transition={`opacity .45s ${EASE}, filter .45s ${EASE}`}
+          />
+          <Box position="absolute" inset={0} zIndex={1} pointerEvents="none" bg="linear-gradient(180deg, transparent 55%, rgba(10,10,10,.5))" />
+
+          <Flex
+            position="absolute"
+            top={{ base: '14px', md: '22px' }}
+            left={{ base: '14px', md: '24px' }}
+            zIndex={2}
+            align="center"
+            gap="9px"
+            px="12px"
+            py="8px"
+            borderRadius="6px"
+            bg="rgba(10,10,10,.65)"
+            backdropFilter="blur(8px)"
+            fontFamily="mono"
+            fontWeight={700}
+            fontSize={{ base: '11px', md: '13px' }}
+            letterSpacing="0.2em"
+            textTransform="uppercase"
+          >
+            <Box boxSize="8px" borderRadius="full" bg="brand.amber" />
+            Nota en {item.media}
           </Flex>
 
-          <Text fontFamily="body" fontSize={{base:'xs',md:"md"}} color="brand.gray" lineHeight={1.55} _groupHover={{ color: 'brand.bone' }}>
-            “{article.title}”
-          </Text>
-
-          <Text fontFamily="mono" fontSize="11px" color="brand.gray2"
-            textTransform="uppercase" letterSpacing="0.18em"
-            transition="color 0.25s"
-            _groupHover={{ color: 'brand.rec' }}>
-            Leer más →
-          </Text>
-        </VStack>
-      </Box>
-
-      {/* Autor */}
-      <HStack spacing={3} mt={5} pl={2}>
-        <Flex
-          boxSize="42px"
-          flexShrink={0}
-          borderRadius="full"
-          overflow="hidden"
-          align="center"
-          justify="center"
-          bg={`linear-gradient(135deg, ${brownDark}, ${amber})`}
-          border="1px solid"
-          borderColor="brand.amber"
-          transition="border-color 0.35s, box-shadow 0.35s"
-          _groupHover={{
-            borderColor: 'brand.brown',
-            boxShadow: '0 0 0 3px #bda78e44',
-          }}
-        >
-          {article.logo ? (
-            <Image
-              src={article.logo}
-              alt={`Logo de ${article.media}`}
-              boxSize="100%"
-              objectFit="cover"
-              objectPosition="center"
-              loading="lazy"
-            />
-          ) : (
-            <Text fontFamily="heading" fontSize="lg" color="white" lineHeight={1}>
-              {getInitials(article.media)}
-            </Text>
-          )}
-        </Flex>
-        <Box>
-          <Text fontFamily="heading" fontSize="lg" color="white" lineHeight={1}>
-            {article.media}
-          </Text>
-          <Text fontFamily="mono" fontSize="10px" color="brand.gray"
-            textTransform="uppercase" letterSpacing="0.18em" mt={0.5}>
-            {article.date}
-          </Text>
-        </Box>
-      </HStack>
-    </Box>
-  )
-}
-
-export default function PressSection() {
-  const sectionRef = useRef(null)
-  const titleRef   = useRef(null)
-
-  useScrubReveal(sectionRef, {
-    elements: [{ ref: titleRef, fromVars: { y: 50, opacity: 0 }, vars: { y: 0, opacity: 1 } }],
-    start: 'top 80%',
-    end:   'top 40%',
-  })
-
-  return (
-    <Box
-      as="section"
-      id="prensa"
-      ref={sectionRef}
-      bg="brand.dark"
-      pb={{ base: 16, lg: 20 }}
-      pt={{ base: 2, lg: 12 }}
-      px={{ base: 5, lg: 10 }}
-    >
-      <Box maxW="1400px" mx="auto">
-        {/* Header */}
-        <Flex align="flex-end" justify="space-between" mb={4} ref={titleRef}>
-          <Box>
-            <Text fontFamily="mono" fontSize={{base:'12px',md:"10px"}} color="brand.bone"
-                  textTransform="uppercase" letterSpacing="widest">
-              Testimonios
-            </Text>
-            <Text as="h2" fontFamily="heading" fontSize={{ base: '5xl', lg: '6xl' }}
-                  color="brand.amber" lineHeight={1}>
-              Prensa
-            </Text>
+          {/* Zócalo */}
+          <Box
+            position="absolute"
+            left={{ base: '12px', md: '20px', lg: '40px' }}
+            right={{ base: '12px', md: '20px', lg: 'auto' }}
+            maxW={{ lg: 'calc(100% - 80px)' }}
+            bottom={{ base: '12px', md: '20px', lg: '36px' }}
+            zIndex={2}
+            display="grid"
+            gridTemplateColumns="auto minmax(0, 1fr) auto"
+            alignItems="stretch"
+            sx={{ clipPath: wipe ? 'inset(0 100% 0 0)' : 'inset(0)', transition: wipe ? 'none' : `clip-path .32s ${EASE}` }}
+          >
+            <Flex w={{ base: '50px', md: '80px' }} align="center" justify="center" bg="rgba(246,243,236,.9)" color="brand.ink" borderLeftRadius="10px">
+              <MediaLogo item={item} size="48px" />
+            </Flex>
+            <Flex direction="column" justify="center" minW={0} px={{ base: '12px', md: '24px' }} py={{ base: '11px', md: '14px' }} bg="rgba(10,10,10,.52)" backdropFilter="blur(14px) saturate(1.1)">
+              <Flex align="center" gap={{ base: '10px', md: '16px' }} wrap="wrap">
+                <Text fontFamily="mono" fontWeight={600} fontSize={{ base: '11px', md: '13px' }} letterSpacing="0.06em" color="rgba(246,243,236,.8)">
+                  {item.media}, {item.date.toLowerCase()}
+                </Text>
+                <Box
+                  as="a"
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Leer la nota en ${item.media}`}
+                  fontFamily="mono"
+                  fontWeight={700}
+                  fontSize={{ base: '11px', md: '13px' }}
+                  letterSpacing="0.1em"
+                  textTransform="uppercase"
+                  color="brand.amber"
+                  borderBottom="1.5px solid rgba(224,203,134,.5)"
+                  pb="3px"
+                  transition="border-color .2s ease"
+                  sx={{ [HOVER]: { '&:hover': { borderColor: 'brand.amber' } } }}
+                >
+                  Leer la nota ↗
+                </Box>
+              </Flex>
+              <Text as="h3" mt={{ base: '6px', md: '8px' }} fontFamily="heading" fontSize={{ base: '22px', md: 'clamp(26px, 2.6vw, 42px)' }} lineHeight={0.95} letterSpacing="0.01em" textShadow="0 1px 12px rgba(0,0,0,.25)">
+                {item.headline || item.title}
+              </Text>
+            </Flex>
+            {item.stat ? (
+              <Flex direction="column" justify="center" gap="4px" minW={{ base: 0, md: '150px' }} px={{ base: '12px', md: '22px' }} py="12px" bg="rgba(224,203,134,.92)" color="brand.ink" borderRightRadius="10px">
+                <Text fontFamily="heading" fontSize={{ base: '32px', md: '46px' }} lineHeight={0.85}>{item.stat}</Text>
+                <Text fontFamily="mono" fontWeight={700} fontSize={{ base: '11px', md: '13px' }} lineHeight={1.1} maxW={{ base: '9ch', md: '14ch' }}>{item.statLabel}</Text>
+              </Flex>
+            ) : (
+              <Box w="10px" bg="rgba(10,10,10,.52)" borderRightRadius="10px" />
+            )}
           </Box>
-        </Flex>
+        </Box>
 
-        {/* Cards */}
-        <Grid templateColumns={{ base: '1fr', md: 'repeat(3, 1fr)' }} gap={6} mb={4}>
-          {playerData.press.map((article, i) => (
-            <PressCard key={article.title} article={article} index={i} />
-          ))}
-        </Grid>
+        {/* Canales */}
+        <Box
+          data-reveal
+          ref={tabsRef}
+          role="tablist"
+          aria-label="Medios"
+          onKeyDown={onKeyDown}
+          mt="14px"
+          display="grid"
+          gridTemplateColumns={{ md: `repeat(${press.length}, 1fr)` }}
+          gridAutoFlow={{ base: 'column', md: 'row' }}
+          gridAutoColumns={{ base: '78%', md: 'auto' }}
+          gap="10px"
+          overflowX={{ base: 'auto', md: 'visible' }}
+          mr={{ base: -5, md: 0 }}
+          pr={{ base: 5, md: 0 }}
+          sx={{ scrollSnapType: { base: 'x mandatory', md: 'none' }, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
+        >
+          {press.map((p, i) => {
+            const on = i === cur
+            return (
+              <Flex
+                key={p.url}
+                as="button"
+                type="button"
+                role="tab"
+                id={`press-tab-${i}`}
+                aria-controls="press-tv"
+                aria-selected={on}
+                tabIndex={on ? 0 : -1}
+                onClick={() => select(i)}
+                position="relative"
+                align="center"
+                gap="14px"
+                px="18px"
+                py="16px"
+                borderRadius="12px"
+                border="1px solid"
+                borderColor={on ? 'brand.bone' : 'rgba(246,243,236,.2)'}
+                bg={on ? 'brand.bone' : '#111111'}
+                color={on ? 'brand.ink' : 'brand.bone'}
+                textAlign="left"
+                transition={`border-color .2s ease, background .2s ease, color .2s ease, transform .16s ${EASE}`}
+                _active={{ transform: 'scale(.97)' }}
+                _focusVisible={{ outline: '2px solid', outlineColor: 'brand.amber', outlineOffset: '3px' }}
+                sx={{
+                  scrollSnapAlign: 'start',
+                  '&::after': on ? { content: '""', position: 'absolute', left: '18px', right: '18px', top: '-1px', h: '3px', borderRadius: '0 0 3px 3px', bg: 'brand.amber' } : {},
+                  [HOVER]: on ? {} : { '&:hover': { borderColor: 'rgba(246,243,236,.5)' } },
+                }}
+              >
+                <Flex boxSize="42px" flex="none" borderRadius="8px" bg={on ? 'brand.ink' : 'brand.bone'} color={on ? 'brand.bone' : 'brand.ink'} align="center" justify="center" aria-hidden="true">
+                  <MediaLogo item={p} size="34px" />
+                </Flex>
+                <Box minW={0}>
+                  <Text fontFamily="mono" fontWeight={700} fontSize="17px" letterSpacing="0.02em" noOfLines={1}>{p.media}</Text>
+                  <Text mt="4px" fontFamily="mono" fontWeight={500} fontSize="13px" color={on ? 'rgba(10,10,10,.6)' : 'brand.gray'}>{p.date}</Text>
+                </Box>
+              </Flex>
+            )
+          })}
+        </Box>
       </Box>
     </Box>
   )
 }
+
+export default PressSection

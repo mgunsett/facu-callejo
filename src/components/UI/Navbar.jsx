@@ -1,266 +1,282 @@
-import { useState, useEffect, useRef } from 'react'
-import { Box, Flex, Text, HStack, VStack } from '@chakra-ui/react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { gsap } from 'gsap'
+import { useState, useEffect, useRef, useCallback } from 'react'
+import { Box, Flex, Text, Image, chakra } from '@chakra-ui/react'
 import { playerData } from '../../data/playerData'
 
-const MotionBox = motion(Box)
 
-const navLinks = [
-  { label: 'Home', href: '#hero'},
+const EASE = 'cubic-bezier(0.23,1,0.32,1)'
+
+const LINKS = [
+  { label: 'Inicio',       href: '#hero' },
   { label: 'Videos',       href: '#videos' },
   { label: 'Estadísticas', href: '#estadisticas' },
   { label: 'Galería',      href: '#galeria' },
   { label: 'Prensa',       href: '#prensa' },
+  { label: 'Contacto',     href: '#contact' },
 ]
 
-const mobileLinks = [
-  ...navLinks,
-  { label: 'Contacto', href: '#contact' },
-]
+// Una foto por link para el panel del menú (retrato primero, después la galería)
+const PICS = [playerData.menuPortrait, ...playerData.gallery.map((g) => g.src)].filter(Boolean)
 
 function scrollTo(href) {
   const target = document.querySelector(href)
   if (!target) return
-  if (window.__lenis) {
-    window.__lenis.scrollTo(target, { offset: -20 })
-  } else {
-    target.scrollIntoView({ behavior: 'smooth' })
-  }
+  if (window.__lenis) window.__lenis.scrollTo(target, { offset: href === '#hero' ? 0 : -20 })
+  else target.scrollIntoView({ behavior: 'smooth' })
 }
 
+const instagram = playerData.socialMedia.find((s) => /instagram/i.test(s.label))
+
 export default function Navbar() {
-  const [scrolled, setScrolled]   = useState(false)
-  const [menuOpen, setMenuOpen]   = useState(false)
-  const navRef                    = useRef(null)
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('#hero')
+  const [pic, setPic] = useState(0)
+  const [k, setK] = useState(30)
+  const circleRef = useRef(null)
+  const buttonRef = useRef(null)
+
+  // Escala de la burbuja: lo justo para cubrir la esquina más lejana
+  const fit = useCallback(() => {
+    const c = circleRef.current
+    if (!c) return
+    const h = c.offsetWidth / 2
+    const cx = c.offsetLeft + h
+    const cy = c.offsetTop + h
+    const w = window.innerWidth
+    const H = window.innerHeight
+    const d = Math.max(Math.hypot(cx, cy), Math.hypot(w - cx, cy), Math.hypot(cx, H - cy), Math.hypot(w - cx, H - cy))
+    setK(d / h + 0.2)
+  }, [])
 
   useEffect(() => {
-    gsap.fromTo(navRef.current,
-      { y: -60, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.9, ease: 'expo.out', delay: 0.5 }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [fit])
+
+  // Bloquea el scroll con el menú abierto y cierra con Escape
+  useEffect(() => {
+    if (open) window.__lenis?.stop()
+    else window.__lenis?.start()
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); buttonRef.current?.focus() } }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Sección activa (scroll spy)
+  useEffect(() => {
+    const sections = LINKS.map((l) => document.querySelector(l.href)).filter(Boolean)
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const href = `#${e.target.id}`
+          setActive(href)
+          setPic(Math.max(0, LINKS.findIndex((l) => l.href === href)))
+        }
+      }),
+      { rootMargin: '-45% 0px -50% 0px' },
     )
+    sections.forEach((s) => io.observe(s))
+    return () => io.disconnect()
   }, [])
 
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 80)
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
-  }, [])
-
-  const handleLink = (e, href) => {
+  const go = (e, href) => {
     e.preventDefault()
-    setMenuOpen(false)
-    scrollTo(href)
+    setOpen(false)
+    // Espera a que se libere el scroll antes de moverse
+    setTimeout(() => scrollTo(href), 60)
   }
 
+  const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
   return (
-    <Box
-      ref={navRef}
-      as="nav"
-      position="fixed"
-      top={{ base: 3, lg: 2  }}
-      left={0}
-      right={0}
-      zIndex={1000}
-      px={{ base: 4, lg: 4 }}
-      style={{ opacity: 0 }}
-    >
-      <Flex
-        align="center"
-        justify="space-between"
-        maxW="1100px"
-        mx="auto"
-        px={{ base: 4, lg: 7 }}
-        py={{ base: 1.5, lg: 1 }}
-        borderRadius={{ base: '18px', lg: '10px' }}
-        border="1px solid"
-        borderColor={'brand.amber'}
-        bg={'brand.dark3'}
-        backdropFilter="blur(10px) saturate(140%)"
-        boxShadow={scrolled
-          ? '0 10px 34px rgba(0,0,0,0.40)'
-          : '0 6px 26px rgba(0,0,0,0.22)'}
-        transition="background 0.35s, border-color 0.35s, box-shadow 0.35s"
+    <>
+      
+
+      {/* Botón flotante */}
+      <chakra.button
+        ref={buttonRef}
+        type="button"
+        onClick={() => { fit(); setOpen((v) => !v) }}
+        aria-expanded={open}
+        aria-controls="menu-burbuja"
+        position="fixed"
+        zIndex={96}
+        top={{ base: '12px', lg: '20px' }}
+        right={{ base: '16px', lg: '32px' }}
+        display="flex"
+        alignItems="center"
+        gap="12px"
+        h={{ base: '48px', lg: '56px' }}
+        pl={{ base: '16px', lg: '20px' }}
+        pr={{ base: '6px', lg: '8px' }}
+        borderRadius="full"
+        bg={open ? 'brand.bone' : 'brand.amber'}
+        color="brand.ink"
+        boxShadow="0 10px 30px rgba(0,0,0,0.35)"
+        fontFamily="mono"
+        fontSize="12px"
+        fontWeight="700"
+        letterSpacing="0.24em"
+        textTransform="uppercase"
+        transition={`background .4s ${EASE}, transform .16s ease-out`}
+        _active={{ transform: 'scale(0.97)' }}
+        _focusVisible={{ outline: '2px solid', outlineColor: 'brand.bone', outlineOffset: '3px' }}
       >
-        {/* Logo */}
-        <Text
-          fontFamily="heading"
-          fontSize="2xl"
-          letterSpacing="wider"
-          color="brand.amber"
-          cursor="pointer"
-          onClick={(e) => handleLink(e, '#hero')}
-          _hover={{ color: 'brand.brown' }}
-          transition="color 0.2s"
-        >
-          {playerData.initials}<Box as="span" color="brand.gray2">_</Box>
-        </Text>
-
-        {/* Desktop links */}
-        <HStack spacing={1} display={{ base: 'none', lg: 'flex' }}>
-          {navLinks.map((link) => (
-            <Text
-              key={link.href}
-              as="a"
-              href={link.href}
-              onClick={(e) => handleLink(e, link.href)}
-              position="relative"
-              px={4}
-              py={2}
-              borderRadius="10px"
-              fontFamily="mono"
-              fontSize="2xs"
-              fontWeight="500"
-              letterSpacing="wider"
-              textTransform="uppercase"
-              color="brand.amber"
-              cursor="pointer"
-              transition="color 0.25s"
-              _before={{
-                content: '""',
-                position: 'absolute',
-                inset: 0,
-                borderRadius: '10px',
-                bg: 'linear-gradient(135deg, rgba(77,147,214,0.22) 0%, rgba(30,95,168,0.10) 100%)',
-                opacity: 0,
-                transform: 'scale(0.92)',
-                transition: 'opacity 0.25s, transform 0.25s',
-                pointerEvents: 'none',
-              }}   
-              _hover={{
-                color: 'white',
-                _before: { opacity: 1, transform: 'scale(1)' },
-                _after: { width: '40%' },
-              }}
-            >
-              <Box as="span" position="relative" zIndex={1}>
-                {link.label}
-              </Box>
-            </Text>
-          ))}
-        </HStack>
-
-        {/* CTA desktop */}
+        {open ? 'Cerrar' : 'Menú'}
         <Box
-          as="a"
-          href="#contact"
-          onClick={(e) => handleLink(e, '#contact')}
-          display={{ base: 'none', lg: 'block' }}
-          px={'10px'}
-          py={'5px'}
-          bg="brand.amber"
-          border="1px solid"
-          borderColor= 'brand.amberLight'
-          borderRadius={'5px'}
-          fontFamily="mono"
-          fontSize="2xs"
-          fontWeight="600"
-          letterSpacing="wider"
-          textTransform="uppercase"
-          color="brand.gray2"
-          cursor="pointer"
-          transition="all 0.2s"
-          _hover={{ bg: 'brand.brown', color: 'white' }}
+          as="span"
+          aria-hidden="true"
+          position="relative"
+          display="grid"
+          placeItems="center"
+          boxSize={{ base: '36px', lg: '40px' }}
+          borderRadius="full"
+          bg="brand.ink"
+          color={open ? 'brand.bone' : 'brand.amber'}
+          transform={open ? 'rotate(180deg)' : 'none'}
+          transition={`transform .5s ${EASE}`}
         >
-          Contacto
-        </Box>
-
-        {/* Hamburger mobile */}
-        <Box
-          display={{ base: 'flex', lg: 'none' }}
-          flexDir="column"
-          gap="5px"
-          cursor="pointer"
-          onClick={() => setMenuOpen(!menuOpen)}
-          p={2}
-        >
-          {[0, 1, 2].map((i) => (
+          {[0, 1].map((i) => (
             <Box
               key={i}
-              w="22px"
-              h="1.5px"
-              bg="white"
-              transition="all 0.25s"
-              transform={
-                menuOpen
-                  ? i === 0 ? 'rotate(45deg) translate(4.5px, 4.5px)'
-                  : i === 1 ? 'scaleX(0)'
-                  : 'rotate(-45deg) translate(4.5px, -4.5px)'
-                  : 'none'
-              }
+              as="i"
+              position="absolute"
+              left="11px"
+              right="11px"
+              h="2px"
+              bg="currentColor"
+              transition={`transform .5s ${EASE}`}
+              transform={open ? `rotate(${i ? -45 : 45}deg)` : `translateY(${i ? 4 : -4}px)`}
             />
           ))}
         </Box>
-      </Flex>
+      </chakra.button>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <MotionBox
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            display={{ base: 'block', lg: 'none' }}
-            maxW="1400px"
-            mx="auto"
-            mt={3}
-            borderRadius="18px"
-            border="1px solid rgba(255,255,255,0.12)"
-            bg="rgba(5,11,20,0.65)"
-            backdropFilter="blur(20px) saturate(140%)"
-            boxShadow="0 10px 34px rgba(0,0,0,0.40)"
-            overflow="hidden"
-          >
-            <VStack align="stretch" spacing={0} py={2} px={2}>
-              {mobileLinks.map((link, i) => (
-                <MotionBox
-                  key={link.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                  w="full"
+      {/* Burbuja que crece desde el botón */}
+      <Box
+        ref={circleRef}
+        aria-hidden="true"
+        position="fixed"
+        zIndex={90}
+        top={{ base: '12px', lg: '26px' }}
+        right={{ base: '16px', lg: '40px' }}
+        boxSize={{ base: '48px', lg: '100px' }}
+        borderRadius="full"
+        bg="#111111"
+        pointerEvents="none"
+        transform={open ? `scale(${k})` : 'scale(0)'}
+        transition={`transform .8s ${EASE}`}
+      />
+
+      {/* Menú */}
+      <Box
+        id="menu-burbuja"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menú"
+        position="fixed"
+        inset={0}
+        zIndex={92}
+        display="grid"
+        gridTemplateColumns={{ base: '1fr', lg: '1fr 1.1fr' }}
+        gridTemplateRows={{ base: 'auto 1fr', lg: 'auto' }}
+        alignItems={{ base: 'start', lg: 'center' }}
+        gap={{ base: 0, lg: '40px' }}
+        pt={{ base: '76px', lg: '110px' }}
+        pb={{ base: '32px', lg: '56px' }}
+        px={{ base: '22px', lg: '72px' }}
+        color="brand.bone"
+        overflowY="auto"
+        visibility={open ? 'visible' : 'hidden'}
+        opacity={open ? 1 : 0}
+        transition={open ? 'opacity .3s .25s' : 'opacity .3s, visibility 0s .4s'}
+      >
+        {/* Foto */}
+        <Box
+          position="relative"
+          h={{ base: '26vh', lg: 'min(64vh, 600px)' }}
+          minH={{ base: '170px', lg: 0 }}
+          mb={{ base: '22px', lg: 0 }}
+          borderRadius={{ base: '18px', lg: '24px' }}
+          overflow="hidden"
+          opacity={open ? 1 : 0}
+          transform={open ? 'none' : 'translateY(30px) scale(.96)'}
+          transition={`transform .9s ${EASE} .3s, opacity .6s .3s`}
+          _after={{ content: '""', position: 'absolute', inset: 0, bg: 'linear-gradient(0deg, rgba(10,10,10,.8), transparent 50%)' }}
+        >
+          {PICS.slice(0, LINKS.length).map((src, i) => (
+            <Image key={src} src={src} alt="" loading="lazy" position="absolute" inset={0} w="100%" h="100%"
+              objectFit="cover" objectPosition="50% 25%" opacity={i === pic ? 1 : 0} transition={`opacity .5s ${EASE}`} />
+          ))}
+          <Text aria-hidden="true" position="absolute" zIndex={2} left="22px" bottom="4px" fontFamily="heading"
+            fontSize={{ base: '110px', lg: '180px' }} lineHeight={0.8} color="transparent"
+            sx={{ WebkitTextStroke: '2px rgba(246,243,236,0.8)' }}>
+            {playerData.number}
+          </Text>
+          <Flex position="absolute" zIndex={2} right="22px" bottom="22px" align="center" gap="10px" fontFamily="mono"
+            fontSize="12px" fontWeight="700" letterSpacing="0.2em" textTransform="uppercase">
+            <Image src={playerData.logoCurrentClub} alt="" boxSize="34px" objectFit="contain" />
+            {playerData.currentClub}
+          </Flex>
+        </Box>
+
+        <Box as="nav" aria-label="Principal">
+          <Box role="list" sx={canHover ? { '&:hover a span': { opacity: 0.35 }, '& a:hover span': { opacity: 1 } } : undefined}>
+            {LINKS.map((l, i) => {
+              const cur = active === l.href
+              return (
+                <chakra.a
+                  key={l.href}
+                  role="listitem"
+                  href={l.href}
+                  onClick={(e) => go(e, l.href)}
+                  onMouseEnter={canHover ? () => setPic(i) : undefined}
+                  onFocus={() => setPic(i)}
+                  aria-current={cur ? 'true' : undefined}
+                  display="flex"
+                  alignItems="baseline"
+                  gap={{ base: '12px', lg: '18px' }}
+                  overflow="hidden"
+                  textDecoration="none"
+                  fontFamily="heading"
+                  textTransform="uppercase"
+                  lineHeight={1.02}
+                  fontSize={{ base: '13vw', lg: 'clamp(52px, 6vw, 96px)' }}
+                  _focusVisible={{ outline: '2px solid', outlineColor: 'brand.amber', outlineOffset: '2px' }}
                 >
-                  <Flex
-                    as="a"
-                    href={link.href}
-                    onClick={(e) => handleLink(e, link.href)}
-                    align="center"
-                    gap={3}
-                    py={3}
-                    px={3}
-                    borderRadius="12px"
-                    _hover={{ color: 'brand.brown', bg: 'whiteAlpha.50' }}
-                    transition="color 0.2s, background 0.2s"
-                    cursor="pointer"
+                  
+                  <Text
+                    as="span"
+                    display="inline-block"
+                    color={cur ? 'brand.amber' : 'brand.bone'}
+                    transform={open ? 'none' : 'translateY(110%)'}
+                    transition={`transform .8s ${EASE} ${0.3 + i * 0.05}s, opacity .3s`}
                   >
-                    <Text
-                      as="span"
-                      fontFamily="mono"
-                      fontSize="2xs"
-                      fontWeight="600"
-                      letterSpacing="wider"
-                      color="brand.amberLight"
-                    >
-                      {String(i + 1).padStart(2, '0')}
-                    </Text>
-                    <Text
-                      fontFamily="mono"
-                      fontSize="lg"
-                      fontWeight="600"
-                      letterSpacing="wider"
-                      textTransform="uppercase"
-                      color="whiteAlpha.800"
-                    >
-                      {link.label}
-                    </Text>
-                  </Flex>
-                </MotionBox>
-              ))}
-            </VStack>
-          </MotionBox>
-        )}
-      </AnimatePresence>
-    </Box>
+                    {l.label}
+                  </Text>
+                </chakra.a>
+              )
+            })}
+          </Box>
+
+          <Flex wrap="wrap" gap={{ base: '12px 22px', lg: '28px' }} mt={{ base: '22px', lg: '34px' }} fontSize="13px"
+            letterSpacing="0.08em" color="whiteAlpha.700" opacity={open ? 1 : 0} transition="opacity .5s .5s">
+            {playerData.contact.map((c) => (
+              <Box key={c.label}>
+                <Text as="small" display="block" mb="4px" fontFamily="mono" fontSize="10px" letterSpacing="0.24em" textTransform="uppercase">{c.title}</Text>
+                <chakra.a href={c.url} target="_blank" rel="noopener noreferrer" color="brand.bone" fontWeight="700" textDecoration="none">{c.label}</chakra.a>
+              </Box>
+            ))}
+            {instagram && (
+              <Box>
+                <Text as="small" display="block" mb="4px" fontFamily="mono" fontSize="10px" letterSpacing="0.24em" textTransform="uppercase">Instagram</Text>
+                <chakra.a href={instagram.url} target="_blank" rel="noopener noreferrer" color="brand.bone" fontWeight="700" textDecoration="none">{instagram.handle}</chakra.a>
+              </Box>
+            )}
+          </Flex>
+        </Box>
+      </Box>
+    </>
   )
 }
