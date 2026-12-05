@@ -1,4 +1,4 @@
-                import { useRef, useEffect } from 'react'
+import { useRef, useEffect } from 'react'
 import { Box, Grid, Text, Flex, VStack, HStack, Link, Image, useToken } from '@chakra-ui/react'
 import { FaStar } from 'react-icons/fa'
 import { gsap } from 'gsap'
